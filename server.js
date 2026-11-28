@@ -16,7 +16,7 @@ app.get('/', (req, res) => {
       { method: 'GET', path: '/', description: 'Service description' },
       { method: 'GET', path: '/health', description: 'Readiness check' },
       { method: 'POST', path: '/people', description: 'Add a person {name, age}' },
-      { method: 'GET', path: '/people', description: 'List people' }
+      { method: 'GET', path: '/people', description: 'List people as {count, people}' }
     ]
   });
 });
@@ -43,7 +43,7 @@ app.post('/people', (req, res) => {
 });
 
 app.get('/people', (req, res) => {
-  res.json(people);
+  res.json({ count: people.length, people });
 });
 
 app.use((err, req, res, next) => {
